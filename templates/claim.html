@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<h1>Claim {{ item.name }}</h1><form method="post" class="stack"><label>Your name<input name="who" required></label>
+<label>Proof only the owner would know<textarea name="proof" required></textarea></label><button>Submit claim</button></form>
+{% endblock %}

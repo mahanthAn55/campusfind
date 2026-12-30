@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Lost something on campus?</h1>
+<form><input name="q" placeholder="Search name or category" value="{{ request.args.q }}"><input name="exact" placeholder="Exact ID or name" value="{{ request.args.exact }}">
+<select name="sort"><option value="">No sorting</option><option value="name">By name</option><option value="date">By date</option></select><button>Search</button></form>
+<form method="post" action="/undo"><button class="plain">Undo delete</button></form>
+{% for r in items %}<article class="{{ r.type }}"><h2>{{ r.name }}</h2><p>#{{ r.id }}, {{ r.type }} {{ r.category }} at {{ r.location }} on {{ r.date }} ({{ r.status }})</p>
+<div><a href="/item/{{ r.id }}/edit">Edit</a>
+{% if r.type == 'lost' %}<a href="/item/{{ r.id }}/matches">See matches</a>{% elif r.status == 'open' %}<a href="/item/{{ r.id }}/claim">Claim</a>{% endif %}
+<form method="post" action="/item/{{ r.id }}/delete"><button class="plain">Delete</button></form></div></article>
+{% else %}<p>No items found. Try another search.</p>{% endfor %}
+{% endblock %}

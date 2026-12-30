@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>Performance</h1><div class="scroll"><table><tr><th>Algorithm</th><th>Records</th><th>Comparisons</th><th>ms</th></tr>
+{% for r in rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</table></div>
+<p>Theory: linear search O(n) time; bubble and insertion sort O(n²) worst case.</p>
+{% endblock %}

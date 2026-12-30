@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Review claims</h1>
+{% if login %}<form method="post" class="stack"><label>Reviewer password<input type="password" name="password"></label><button>Log in</button></form>
+{% elif claim %}<article><h2>{{ claim.name }}</h2><p>{{ claim.description }}</p><p>{{ claim.who }} says: {{ claim.proof }}</p>
+<form method="post"><input type="hidden" name="claim_id" value="{{ claim.id }}"><button name="decision" value="approved">Approve</button><button name="decision" value="rejected">Reject</button></form></article>
+{% else %}<p>No pending claims.</p>{% endif %}
+{% endblock %}

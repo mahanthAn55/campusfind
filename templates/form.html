@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ 'Edit item' if item else 'Report an item' }}</h1>
+<form method="post" class="stack">
+<label>Report type<select name="type">{% for t in ['lost','found'] %}<option {{ 'selected' if item.type == t }}>{{ t }}</option>{% endfor %}</select></label>
+<label>Item name<input name="name" required value="{{ item.name }}"></label>
+<label>Category<select name="category">{% for c in categories %}<option {{ 'selected' if item.category == c }}>{{ c }}</option>{% endfor %}</select></label>
+<label>Description<textarea name="description" required>{{ item.description }}</textarea></label>
+<label>Location<input name="location" required value="{{ item.location }}"></label>
+<label>Date<input type="date" name="date" required value="{{ item.date or today }}"></label>
+<button>Save item</button></form>
+{% endblock %}

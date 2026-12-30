@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusFind</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<header><a class="brand" href="/">CampusFind</a><nav><a href="/item/new">Report item</a><a href="/review">Review claims</a><a href="/performance">Performance</a></nav></header>
+<main>{% for m in get_flashed_messages() %}<p class="note">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main></html>

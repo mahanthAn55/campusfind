@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>Possible matches for {{ lost.name }}</h1><p>A suggestion is not proof of ownership.</p>
+{% for r, reasons in matches %}<article class="found"><h2>{{ r.name }}</h2><p>{{ r.location }}, {{ r.date }}. Why: {{ reasons|join(', ') }}</p><a href="/item/{{ r.id }}/claim">Claim</a></article>
+{% else %}<p>No matches yet. Check again later.</p>{% endfor %}
+{% endblock %}
